@@ -20,6 +20,9 @@ function addBookToLibrary(title, author, pages, read) {
     return book;
 }
 
+addBookToLibrary("The Hobbit", "J.R.R. Tolkien", 295, true);
+addBookToLibrary("1984", "George Orwell", 328, false);
+
 function displayBooks() {
     const container = document.querySelector('#book-container');
     container.innerHTML = '';
@@ -42,3 +45,32 @@ function displayBooks() {
 }
 
 displayBooks();
+
+const dialog = document.querySelector('#new-book-dialog');
+const newBookBtn = document.querySelector('#new-book-btn');
+const cancelBtn = document.querySelector('#cancel-btn');
+
+newBookBtn.addEventListener('click', () => {
+    dialog.shoeModal();
+});
+
+cancelBtn.addEventListener('click', () => {
+    dialog.close();
+});
+
+const newBookForm = document.querySelector('new-book-form');
+
+newBookForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const title = document.querySelector('#title').value;
+    const author = document.querySelector('#author').value;
+    const pages = Number(document.querySelector('#pages').value);
+    const read = document.querySelctor('#read').checked;
+
+    addBookToLibrary(title, author, pages, read);
+    displayBooks();
+
+    newBookForm.reset();
+    newBookForm.close();
+})
