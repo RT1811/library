@@ -15,7 +15,7 @@ Book.prototype.info = function () {
 };
 
 function addBookToLibrary(title, author, pages, read) {
-    const book = new book(title, author, pages, read);
+    const book = new Book(title, author, pages, read);
     myLibrary.push(book);
     return book;
 }
@@ -51,14 +51,14 @@ const newBookBtn = document.querySelector('#new-book-btn');
 const cancelBtn = document.querySelector('#cancel-btn');
 
 newBookBtn.addEventListener('click', () => {
-    dialog.shoeModal();
+    dialog.showModal();
 });
 
 cancelBtn.addEventListener('click', () => {
     dialog.close();
 });
 
-const newBookForm = document.querySelector('new-book-form');
+const newBookForm = document.querySelector('#new-book-form');
 
 newBookForm.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -66,11 +66,44 @@ newBookForm.addEventListener('submit', (e) => {
     const title = document.querySelector('#title').value;
     const author = document.querySelector('#author').value;
     const pages = Number(document.querySelector('#pages').value);
-    const read = document.querySelctor('#read').checked;
+    const read = document.querySelector('#read').checked;
 
     addBookToLibrary(title, author, pages, read);
     displayBooks();
 
     newBookForm.reset();
-    newBookForm.close();
+    dialog.close();
 })
+
+const container = document.querySelector('#book-container');
+
+container.addEventListener('click', (e) => {
+    const card = e.target.closest('.book-card');
+    if (!card) return;
+
+    const id = card.dataset.id;
+
+    if(e.target.classList.contains('remove-btn')) {
+        removeBook(id);
+    }
+
+    if (e.target.classList.contains('toggle-read-btn')) {
+        toggleRead(id);
+    }
+});
+
+function removeBook(id) {
+    const index = myLibrary.findIndex((book) => book.id === id);
+    myLibrary.splice(index, 1);
+    displayBooks();
+}
+
+Book.prototype.toggleRead = function () {
+    this.read = !this.read;
+}
+
+function toggleRead(id) {
+    const book = myLibrary.find((b) => b.id === id);
+    book.toggleRead();
+    displayBooks();
+}
